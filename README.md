@@ -5,7 +5,7 @@ A local-first, India-focused internship and early-career opportunity desk.
 ## Run locally
 - Python 3.10+
 - No pip packages or Node.js installation required.
-- Extract the included `DoYouWannaWork-local-v1.zip` archive.
+- Download and extract the runnable `DoYouWannaWork-local-v1.zip` bundle provided with the project handoff.
 - Windows: double-click `start_windows.bat` or run `py -3 run.py`.
 - macOS/Linux: run `python3 run.py`.
 - Open http://127.0.0.1:8765 if it does not open automatically.
@@ -21,4 +21,4 @@ The source cards open targeted searches; v1 does not scrape job boards or claim 
 ## Tests
 Run `python -m unittest discover -s tests -v` from the extracted project folder.
 
-See the ZIP's README and `docs/SOURCES.md` for details.
+The runnable source bundle is provided separately with the project handoff. This repository is the project code home; the first local prototype archive is distributed as a separate download.
