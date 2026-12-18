@@ -1,16 +1,19 @@
-# DoYouWannaWork? — Phase 2.3.0
+# DoYouWannaWork? — Phase 2.4.0
 
 India-first, local-first internship and early-career opportunity desk.
 
 ## Latest local prototype
-The Phase 2.3.0 bundle is supplied separately with the project handoff. It opens directly on the internship directory, runs its first collection automatically, detects and displays that sync progress, and refreshes the directory when it completes.
+The Phase 2.4.0 runnable bundle is supplied separately with the project handoff. It opens directly on the internship directory, starts the first collection automatically, displays source-by-source sync progress, and refreshes the directory when the sync completes.
 
-The India internship collectors now:
-- Fetch the newest-first internship catalogue and paginate up to 10 pages per provider.
-- Run additional queries for supply chain, logistics, operations, analytics, MIS, procurement, finance, marketing and management internships.
-- Respect documented public API request limits: approximately one request/second for Youth4work and one request/0.60 seconds for the other public India feeds.
-- Merge cross-posts, preserve the employer career page as primary where available, and retain alternative source links.
-- Fetch full descriptions on demand from providers that expose public detail endpoints.
+### Verified OneFresher integration
+The public OneFresher API was live-checked on 2026-12-18. Its internship search endpoint returned valid JSON, pagination metadata and live records. The app now maps its actual schema correctly:
+- Agency/client listings are labelled as confidential employers, not falsely attributed to OneFresher.
+- Salary labels, posted dates, valid-through deadlines, nested experience and location are preserved.
+- Remote / hybrid / on-site values are normalized for the directory filters.
+- Short summaries are shown in the directory; full descriptions, responsibilities, qualifications, benefits and skills are fetched when a user opens a listing.
+- The integration observes the provider's public API request limit and 24-hour cached Discovery freshness window.
+
+See `docs/ONEFRESHER_LIVE_VERIFICATION.md` in the downloadable source bundle for the endpoint and observed response schema.
 
 ## Sources included
 - Public India APIs requiring no key: Youth4work, JobsForce India, Occupee, Interveiw and OneFresher.
@@ -22,7 +25,7 @@ LinkedIn, Indeed, Internshala, Unstop, Naukri, Foundit and AICTE remain direct s
 
 ## Run locally
 - Python 3.10+; no pip packages or Node.js build required.
-- Download and extract `DoYouWannaWork-phase2-v2.3.0.zip`.
+- Download and extract `DoYouWannaWork-phase2-v2.4.0.zip`.
 - Windows: double-click `start_windows.bat` or run `py -3 run.py`.
 - macOS/Linux: run `python3 run.py`.
 - Open the local URL printed in the terminal.
@@ -30,6 +33,8 @@ LinkedIn, Indeed, Internshala, Unstop, Naukri, Foundit and AICTE remain direct s
 Your SQLite database and optional API credentials remain on your computer in `data/`; they are not included in the archive and must not be committed.
 
 ## Validation
-The bundle's offline automated suite contains 30 tests, including pagination, provider pacing, deduplication, stale listing handling, application tracking preservation and local API routes. Python compilation and JavaScript syntax checks pass. Live external provider connectivity must be checked from the computer running the local application.
+The Phase 2.4.0 bundle contains 33 passing automated tests, including real-schema fixtures for OneFresher listing ingestion and on-demand detail formatting, pagination, rate pacing, deduplication, stale listing handling, tracker preservation and local API routes. Python compilation, JavaScript syntax and local HTTP startup/health checks pass.
 
-The full runnable source tree is currently distributed in the Phase 2.3.0 ZIP handoff; this GitHub repository contains project documentation and release notes.
+Live external provider connectivity for the local executable must still be confirmed on the computer running the application; the OneFresher endpoint itself was independently reached and its live JSON response verified.
+
+The complete runnable source tree is distributed in the Phase 2.4.0 ZIP handoff. This GitHub repository currently contains project documentation and release notes, not the full application tree.
